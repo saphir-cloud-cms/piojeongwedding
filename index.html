@@ -21,11 +21,11 @@
             scroll-behavior: smooth;
         }
 /* Khóa scroll khi chưa mở thiệp */
-        body.locked {
+        html.is-locked,
+        body.is-locked {
             overflow: hidden;
             height: 100vh;
         }
-
         body {
             background-color: #b7bca6;
             font-family: Georgia, 'Times New Roman', serif;
@@ -33,19 +33,6 @@
             color: #5f664f;
         }
 
-        .wedding-wrapper {
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
-            background-color: #c2c5b0;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
-        }
-        
-        body {
-            background-color: #b7bca6; /* Màu nền dự phòng đồng tông giấy */
-            font-family: 'Cormorant Garamond', serif;
-            overflow-x: hidden;
-        }
 
         /* Khung chứa chính giả lập khổ hiển thị chuẩn (tỷ lệ 16:9 hoặc full màn hình CHƯA TÍNH ĐẾN GIAO DIỆN ĐIỆN THOẠI MÀN HÌNH DỌC) */
         .wedding-wrapper {
@@ -60,7 +47,7 @@
            PHẦN 1: PHONG THƯ & HIỆU ỨNG MỞ THIỆP
            ========================================= */
 /* =====================================================
-           PHẦN 1: 4 MẢNH THƯ BUNG RA LỘ INBG + ẢNH 2 RỒI PHÓNG TO
+            4 MẢNH THƯ BUNG RA LỘ INBG + ẢNH 2 RỒI PHÓNG TO
            ===================================================== */
         .stage-screen {
             position: relative;
@@ -99,8 +86,9 @@
             height: 100%;
             object-fit: cover;
             transform: scale(0.7);
-            box-shadow: 0 10px 28px rgba(35, 40, 26, 0.25);
-            transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 3s;
+/* Phóng to chậm ~2.2s sau khi 4 mảnh bắt đầu bung */
+            transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1) 2.6s,
+                        box-shadow 1.2s ease 3.2s;
         }
 
         /* Khi mở và chuyển sang kích thước màn hình bình thường */
@@ -124,7 +112,7 @@
             background-image: url('source/ac9fff.jpg');
             background-size: cover;
             background-position: center;
-            transition: transform 0.95s cubic-bezier(0.35, 0, 0.2, 1), opacity 0.8s ease;
+            transition: transform 2.8s cubic-bezier(0.25, 0.85, 0.25, 1), opacity 2.4s ease 0.4s;
         }
 
         /* Viền mảnh chạy theo đường cắt góc */
@@ -289,7 +277,7 @@
         }
     </style>
 </head>
-<body class="locked">
+<body class="is-locked">
 
     <main class="wedding-wrapper">
         <!-- PHẦN 1: BÌA 4 MẢNH AC9FFF + CON DẤU -> BUNG RA LỘ INBG + ẢNH 2 -> PHÓNG TO -->
@@ -353,27 +341,39 @@
     </main>
 
     <script>
-const stage = document.getElementById('envelope-stage');
+        document.documentElement.classList.add('is-locked');
+
+        const stage = document.getElementById('envelope-stage');
         const afterOpenContent = document.getElementById('after-open-content');
         let opened = false;
-
+// 1. Bung 4 mảnh thiệp và con dấu ra chậm (~2.8s)
         stage.addEventListener('click', () => {
             if (opened) return;
             opened = true;
-
+            
             // 1. Bung 4 mảnh thiệp và con dấu ra
             stage.classList.add('opened');
 
-            // 2. Sau khi 4 mảnh bung ra, phóng to ảnh 2 về kích thước bình thường rồi mở khóa cuộn
+// 2. Sau 2.6s, ảnh 2 phóng to dần ~2.2s về kích thước bình thường (tổng ~4.8s - 5s)
             setTimeout(() => {
                 stage.classList.add('expanded');
                 afterOpenContent.classList.add('unlocked');
-                document.body.classList.remove('locked');
-            }, 650);
-        });
+            }, 2600);
 
-        
-        // 2. Bộ đếm ngược chính xác tới 07:00:00 sáng ngày 20/12/2026 (Múi giờ Việt Nam +07:00)
+            // 3. Sau ~5s hoàn tất mở thiệp, mở khóa cuộn trang hoàn toàn
+            setTimeout(() => {
+                document.documentElement.classList.remove('is-locked');
+                document.body.classList.remove('is-locked');
+                document.documentElement.style.overflow = 'visible';
+                document.documentElement.style.overflowY = 'auto';
+                document.documentElement.style.height = 'auto';
+                document.body.style.overflow = 'visible';
+                document.body.style.overflowY = 'auto';
+                document.body.style.height = 'auto';
+            }, 4900);
+        });
+            
+        // II. Bộ đếm ngược chính xác tới 07:00:00 sáng ngày 20/12/2026 (Múi giờ Việt Nam +07:00)
         const targetDate = new Date('2026-12-20T07:00:00+07:00').getTime();
 
         function updateCountdown() {
