@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Báo Hỷ - Kang Pio & Choi Jeongyo</title>
+    <!-- Import Google Fonts đồng bộ phong cách cổ điển -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #b7bca6; /* Màu nền dự phòng đồng tông giấy */
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+        }
+
+        /* Khung chứa chính giả lập khổ hiển thị chuẩn (tỷ lệ 16:9 hoặc full màn hình CHƯA TÍNH ĐẾN GIAO DIỆN ĐIỆN THOẠI MÀN HÌNH DỌC) */
+        .wedding-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+            background-color: #c2c5b0;
+        }
+
+        /* =========================================
+           PHẦN 1: PHONG THƯ & HIỆU ỨNG MỞ THIỆP
+           ========================================= */
+        .envelope-section {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9; /* Giữ đúng tỷ lệ khung hình như ảnh mẫu */
+            min-height: 450px;
+            background-image: url('source/ac9fff.jpg');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            perspective: 1500px; /* tạo chiều sâu 3D khi lật hope it works*/
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Lớp tạo bóng đổ cho toàn bộ phần nắp tam giác */
+        .flap-shadow-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 68%; /* Đỉnh nhọn chạm khoảng 68% chiều cao như ảnh mẫu */
+            z-index: 2;
+            filter: drop-shadow(0 6px 10px rgba(45, 48, 35, 0.35));
+            transform-origin: top center;
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+        }
+
+        /* Đúp thêm 1 ảnh ac9fff cắt thành hình tam giác nắp phong bì */
+        .envelope-flap {
+            width: 100%;
+            height: 100%;
+            background-image: url('source/ac9fff.jpg');
+            background-size: cover;
+            background-position: top center;
+            /* Cắt hình tam giác cân từ 2 góc trên xuống điểm nhọn ở giữa */
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            /* Tạo cảm giác nổi khối nhẹ bằng độ sáng và viền trong */
+            filter: brightness(1.03);
+            position: relative;
+        }
+
+        /* Đường viền mỏng tinh tế dọc theo 2 cạnh chéo của nắp thiệp */
+        .envelope-flap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(75, 82, 62, 0.25) 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%, 0 0, 2px 0, 50% calc(100% - 2px), calc(100% - 2px) 0);
+        }
+
+        /* Con dấu sáp PJ đè lên đỉnh nhọn */
+        .wax-seal-btn {
+            position: absolute;
+            top: 68%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: clamp(90px, 14vw, 175px);
+            height: auto;
+            z-index: 5;
+            filter: drop-shadow(0 8px 14px rgba(35, 38, 25, 0.45));
+            transition: transform 0.6s ease, opacity 0.6s ease;
+            animation: pulseSeal 2.5s infinite ease-in-out;
+        }
+
+        .wax-seal-btn:hover {
+            transform: translate(-50%, -50%) scale(1.06);
+        }
+
+        /* Dòng nhắc nhỏ mời chạm mở thiệp */
+        .open-hint {
+            position: absolute;
+            bottom: 6%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            color: #f4f1e6;
+            font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+            opacity: 0.85;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Trạng thái KHI ĐÃ MỞ THIỆP */
+        .envelope-section.opened .flap-shadow-wrapper {
+            transform: rotateX(180deg);
+            opacity: 0.25;
+        }
+
+        .envelope-section.opened .wax-seal-btn {
+            transform: translate(-50%, -180%) scale(0.7);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .envelope-section.opened .open-hint {
+            opacity: 0;
+        }
+
+        @keyframes pulseSeal {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.04); }
+        }
+
+        /* =========================================
+           PHẦN 2, 3, 4: CÁC ẢNH THIỆP NỐI LIỀN NHAU
+           ========================================= */
+        .card-section {
+            position: relative;
+            width: 100%;
+            line-height: 0; /* Loại bỏ hoàn toàn khe hở trắng giữa các thẻ img */
+        }
+
+        .card-section img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* =========================================
+           PHẦN 4: BỘ ĐẾM NGƯỢC TRÊN NỀN ẢNH 4
+           ========================================= */
+        .countdown-overlay {
+            position: absolute;
+            top: 32%; /* Căn chỉnh nằm ngay dưới chữ "ĐẾM NGƯỢC" */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(12px, 4vw, 48px);
+            line-height: normal;
+            color: #7d836b; /* Tông xanh rêu trầm đồng bộ với chữ "ĐẾM NGƯỢC" trong ảnh */
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: clamp(55px, 10vw, 110px);
+            padding: clamp(8px, 1.5vw, 18px) clamp(10px, 2vw, 24px);
+            border: 1px solid rgba(125, 131, 107, 0.35);
+            border-radius: 6px;
+            background: rgba(255, 253, 245, 0.22);
+            backdrop-filter: blur(2px);
+        }
+
+        .time-number {
+            font-size: clamp(1.8rem, 4.8vw, 4.2rem);
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: 2px;
+        }
+
+        .time-label {
+            margin-top: 6px;
+            font-size: clamp(0.75rem, 1.4vw, 1.15rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        .time-separator {
+            font-size: clamp(1.5rem, 3.5vw, 3rem);
+            font-weight: 400;
+            opacity: 0.6;
+            margin-top: -18px;
+        }
+
+        /* Tối ưu hiển thị trên màn hình điện thoại */
+        @media (max-width: 600px) {
+            .envelope-section {
+                aspect-ratio: 4 / 3;
+                min-height: 360px;
+            }
+            .countdown-overlay {
+                top: 34%;
+                gap: 6px;
+            }
+            .time-separator {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="wedding-wrapper">
+        <!-- ẢNH 1: Phong bì thiệp tương tác mở -->
+        <section class="envelope-section" id="envelope" title="Chạm để mở thiệp">
+            <div class="flap-shadow-wrapper">
+                <div class="envelope-flap"></div>
+            </div>
+            <img src="source/waxseal.png" alt="Con dấu sáp PJ" class="wax-seal-btn">
+            <span class="open-hint">Chạm vào con dấu để mở thiệp</span>
+        </section>
+
+        <!-- ẢNH 2: Tên 2 chàng gây (nối liền) -->
+        <section class="card-section" id="invitation-content">
+            <img src="source/2.png" alt="Mừng ngày chung đôi của Kang Pio & Choi Jeongyo">
+        </section>
+
+        <!-- ẢNH 3: Save The Date - Lịch tháng 12 (nối liền) -->
+        <section class="card-section">
+            <img src="source/3.png" alt="Save The Date 20/12">
+        </section>
+
+        <!-- ẢNH 4: Đếm ngược tới 07:00 sáng ngày 20/12/2026 (nối liền) -->
+        <section class="card-section">
+            <img src="source/4.png" alt="Đếm ngược ngày cưới">
+            
+            <div class="countdown-overlay" id="countdown">
+                <div class="time-box">
+                    <span class="time-number" id="days">00</span>
+                    <span class="time-label">Ngày</span>
+                </div>
+                <span class="time-separator">:</span>
+                <div class="time-box">
+                    <span class="time-number" id="hours">00</span>
+                    <span class="time-label">Giờ</span>
+                </div>
+                <span class="time-separator">:</span>
+                <div class="time-box">
+                    <span class="time-number" id="minutes">00</span>
+                    <span class="time-label">Phút</span>
+                </div>
+                <span class="time-separator">:</span>
+                <div class="time-box">
+                    <span class="time-number" id="seconds">00</span>
+                    <span class="time-label">Giây</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 1. Xử lý hiệu ứng mở phong bì khi click
+        const envelope = document.getElementById('envelope');
+        const contentSection = document.getElementById('invitation-content');
+        let isOpened = false;
+
+        envelope.addEventListener('click', () => {
+            if (!isOpened) {
+                isOpened = true;
+                envelope.classList.add('opened');
+                
+                // Sau khi nắp thiệp lật mở 0.8s, tự động cuộn mượt xuống phần thiệp mời bên dưới
+                setTimeout(() => {
+                    contentSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 850);
+            }
+        });
+
+        // 2. Bộ đếm ngược chính xác tới 07:00:00 sáng ngày 20/12/2026 (Múi giờ Việt Nam +07:00)
+        const targetDate = new Date('2026-12-20T07:00:00+07:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.getElementById('countdown').innerHTML = 
+                    '<div class="time-box" style="padding: 15px 30px;"><span class="time-number" style="font-size: clamp(1.4rem, 3vw, 2.5rem);">Hôn Lễ Đã Bắt Đầu!</span></div>';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
