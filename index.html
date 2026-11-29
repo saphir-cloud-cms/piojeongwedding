@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thiệp Báo Hỷ - Kang Pio & Choi Jeongyo</title>
-    <!-- Import Google Fonts đồng bộ phong cách cổ điển -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
     
     <style>
         * {
@@ -19,7 +16,27 @@
         html {
             scroll-behavior: smooth;
         }
+/* Khóa scroll khi chưa mở thiệp */
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
+        }
 
+        body {
+            background-color: #b7bca6;
+            font-family: Georgia, 'Times New Roman', serif;
+            overflow-x: hidden;
+            color: #5f664f;
+        }
+
+        .wedding-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: #c2c5b0;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+        }
+        
         body {
             background-color: #b7bca6; /* Màu nền dự phòng đồng tông giấy */
             font-family: 'Cormorant Garamond', serif;
@@ -38,114 +55,238 @@
         /* =========================================
            PHẦN 1: PHONG THƯ & HIỆU ỨNG MỞ THIỆP
            ========================================= */
-        .envelope-section {
+.stage-screen {
             position: relative;
             width: 100%;
-            aspect-ratio: 16 / 9; /* Giữ đúng tỷ lệ khung hình như ảnh mẫu */
-            min-height: 450px;
+            height: 100vh;
+            min-height: 540px;
+            max-height: 920px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
             background-image: url('source/ac9fff.jpg');
             background-size: cover;
             background-position: center;
             overflow: hidden;
-            perspective: 1500px; /* tạo chiều sâu 3D khi lật hope it works*/
+        }
+
+        /* Khung phong thư */
+        .envelope-box {
+            position: relative;
+            width: min(760px, 94vw);
+            aspect-ratio: 16 / 10;
+            perspective: 1600px;
             cursor: pointer;
             user-select: none;
         }
 
-        /* Lớp tạo bóng đổ cho toàn bộ phần nắp tam giác */
-        .flap-shadow-wrapper {
+        /* Mặt sau or lòng phong thư */
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background-image: url('source/inbg.png');
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+            box-shadow: 0 18px 36px rgba(35, 40, 26, 0.35);
+            z-index: 1;
+        }
+
+        /* Tấm thiệp được đựng bên trong phong thư, trượt lên khi mở */
+        .letter-inside {
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            bottom: 4%;
+            height: 88%;
+            background-image: url('source/ac9fff.jpg');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(255, 253, 245, 0.65);
+            box-shadow: 0 -4px 18px rgba(30, 34, 22, 0.22);
+            z-index: 2;
+            transform: translateY(8%);
+            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .letter-inside-inner {
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(95, 102, 79, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255, 252, 242, 0.25);
+        }
+
+        .letter-subtitle {
+            font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .letter-names {
+            font-size: clamp(1.5rem, 3.6vw, 2.7rem);
+            font-weight: 600;
+            line-height: 1.15;
+            color: #4f5640;
+        }
+
+        .letter-scroll-btn {
+            margin-top: 10px;
+            padding: 7px 18px;
+            font-family: inherit;
+            font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #4f5640;
+            background: rgba(255, 252, 242, 0.72);
+            border: 1px solid rgba(79, 86, 64, 0.45);
+            border-radius: 3px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease 0.9s, background 0.25s ease;
+        }
+
+        .letter-scroll-btn:hover {
+            background: rgba(255, 252, 242, 0.95);
+        }
+
+        /* Túi mặt trước phong thư (cắt vát 2 bên và đáy để ôm tấm thiệp bên trong) */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            filter: drop-shadow(0 -2px 6px rgba(35, 40, 26, 0.22));
+        }
+
+        .envelope-pocket::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('source/ac9fff.jpg');
+            background-size: cover;
+            background-position: center;
+            clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Nắp trên phong thư tạo từ ảnh ac9fff nhân bản + viền & bóng nổi */
+        .envelope-top-flap-wrap {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 68%; /* Đỉnh nhọn chạm khoảng 68% chiều cao như ảnh mẫu */
-            z-index: 2;
-            filter: drop-shadow(0 6px 10px rgba(45, 48, 35, 0.35));
+            height: 66%;
+            z-index: 4;
             transform-origin: top center;
-            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+            filter: drop-shadow(0 6px 10px rgba(35, 40, 26, 0.32));
+            transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* Đúp thêm 1 ảnh ac9fff cắt thành hình tam giác nắp phong bì */
-        .envelope-flap {
+        .envelope-top-flap {
+            position: relative;
             width: 100%;
             height: 100%;
             background-image: url('source/ac9fff.jpg');
             background-size: cover;
             background-position: top center;
-            /* Cắt hình tam giác cân từ 2 góc trên xuống điểm nhọn ở giữa */
             clip-path: polygon(0 0, 100% 0, 50% 100%);
-            /* Tạo cảm giác nổi khối nhẹ bằng độ sáng và viền trong */
             filter: brightness(1.03);
-            position: relative;
         }
 
-        /* Đường viền mỏng tinh tế dọc theo 2 cạnh chéo của nắp thiệp */
-        .envelope-flap::after {
+        /* Viền mỏng chạy dọc cạnh chéo của nắp thiệp */
+        .envelope-top-flap::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(75, 82, 62, 0.25) 100%);
+            background: linear-gradient(180deg, rgba(255,255,255,0.25) 0%, rgba(65,72,52,0.35) 100%);
             clip-path: polygon(0 0, 100% 0, 50% 100%, 0 0, 2px 0, 50% calc(100% - 2px), calc(100% - 2px) 0);
         }
 
-        /* Con dấu sáp PJ đè lên đỉnh nhọn */
-        .wax-seal-btn {
+        /* Con dấu sáp PJ đè trên đỉnh nắp */
+        .wax-seal {
             position: absolute;
-            top: 68%;
+            top: 66%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: clamp(90px, 14vw, 175px);
+            width: clamp(78px, 12vw, 145px);
             height: auto;
             z-index: 5;
-            filter: drop-shadow(0 8px 14px rgba(35, 38, 25, 0.45));
-            transition: transform 0.6s ease, opacity 0.6s ease;
-            animation: pulseSeal 2.5s infinite ease-in-out;
+            filter: drop-shadow(0 7px 12px rgba(30, 34, 22, 0.42));
+            transition: transform 0.5s ease, opacity 0.45s ease;
         }
 
-        .wax-seal-btn:hover {
-            transform: translate(-50%, -50%) scale(1.06);
+        .envelope-box:hover .wax-seal {
+            transform: translate(-50%, -50%) scale(1.05);
         }
 
-        /* Dòng nhắc nhỏ mời chạm mở thiệp */
-        .open-hint {
+        .open-caption {
             position: absolute;
-            bottom: 6%;
+            bottom: 18px;
             left: 50%;
             transform: translateX(-50%);
-            z-index: 5;
-            color: #f4f1e6;
-            font-size: clamp(0.9rem, 1.5vw, 1.2rem);
-            letter-spacing: 3px;
+            z-index: 6;
+            font-size: clamp(0.8rem, 1.3vw, 1rem);
+            letter-spacing: 2px;
             text-transform: uppercase;
-            text-shadow: 0 1px 4px rgba(0,0,0,0.3);
-            opacity: 0.85;
-            transition: opacity 0.5s ease;
+            color: #4f5640;
+            background: rgba(255, 252, 242, 0.65);
+            padding: 5px 14px;
+            border-radius: 20px;
+            transition: opacity 0.4s ease;
         }
 
-        /* Trạng thái KHI ĐÃ MỞ THIỆP */
-        .envelope-section.opened .flap-shadow-wrapper {
-            transform: rotateX(180deg);
-            opacity: 0.25;
+        /* Trạng thái khi đã bấm mở phong thư */
+        .envelope-box.opened .envelope-top-flap-wrap {
+            transform: rotateX(175deg);
+            z-index: 1;
         }
 
-        .envelope-section.opened .wax-seal-btn {
-            transform: translate(-50%, -180%) scale(0.7);
+        .envelope-box.opened .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -140%) scale(0.75);
+            pointer-events: none;
+        }
+
+        .envelope-box.opened .open-caption {
             opacity: 0;
             pointer-events: none;
         }
 
-        .envelope-section.opened .open-hint {
-            opacity: 0;
+        /* Tấm thiệp trượt nhô lên khỏi phong thư khi bấm mở */
+        .envelope-box.opened .letter-inside {
+            transform: translateY(-28%);
+            z-index: 4;
         }
 
-        @keyframes pulseSeal {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -50%) scale(1.04); }
+        .envelope-box.opened .letter-scroll-btn {
+            opacity: 1;
+            pointer-events: auto;
         }
 
         /* =========================================
            PHẦN 2, 3, 4: CÁC ẢNH THIỆP NỐI LIỀN NHAU
            ========================================= */
+        .after-open-content {
+            display: none;
+        }
+
+        .after-open-content.unlocked {
+            display: block;
+        }
+        
         .card-section {
             position: relative;
             width: 100%;
