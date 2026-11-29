@@ -25,6 +25,7 @@
         body.is-locked {
             overflow: hidden;
             height: 100vh;
+            touch-action: none;
         }
         body {
             background-color: #b7bca6;
@@ -84,7 +85,7 @@
         .layer-sec2-preview img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             transform: scale(0.7);
 /* Phóng to chậm ~2.2s sau khi 4 mảnh bắt đầu bung */
             transition: transform 3.2s cubic-bezier(0.22, 1, 0.36, 1) 3.6s,
@@ -139,7 +140,7 @@
         .flap-right {
             clip-path: polygon(100% 0, 100% 100%, 50% 50%);
             background-position: 100% 50%;
-            filter: brightness(1.0);
+            filter: brightness(0.8);
         }
 
         /* Mảnh dưới */
@@ -153,7 +154,7 @@
         .flap-left {
             clip-path: polygon(0 0, 0 100%, 50% 50%);
             background-position: 0% 50%;
-            filter: brightness(0.88);
+            filter: brightness(1.0);
         }
 
         /* Con dấu sáp ở tâm */
@@ -272,8 +273,9 @@
         /* Tối ưu hiển thị trên màn hình điện thoại */
         @media (max-width: 600px) {
             .envelope-section {
-                aspect-ratio: 4 / 3;
-                min-height: 360px;
+                aspect-ratio: 16 / 10;
+                min-height: 260px; 
+                height: auto;
             }
             .countdown-overlay {
                 top: 34%;
