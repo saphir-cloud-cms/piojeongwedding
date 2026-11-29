@@ -88,8 +88,8 @@
             object-fit: contain;
             transform: scale(0.7);
 /* Phóng to chậm ~2.2s sau khi 4 mảnh bắt đầu bung */
-            transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1) 2.6s,
-                        box-shadow 2.2s ease 3.2s;
+            transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1) 2.2s,
+                        box-shadow 2.2s ease 2.2s;
         }
 
         /* Khi mở và chuyển sang kích thước màn hình bình thường */
@@ -113,7 +113,7 @@
             background-image: url('source/ac9.png');
             background-size: 150% 135%;
             background-position: center;
-            transition: transform 3.5s cubic-bezier(0.25, 0.85, 0.25, 1), opacity 3.5s ease 0.8s;
+            transition: transform 3.5s cubic-bezier(0.25, 0.85, 0.25, 1), opacity 3.5s ease 1.0s;
         }
 
         /* Viền mảnh chạy theo đường cắt góc */
@@ -269,7 +269,21 @@
             opacity: 0.6;
             margin-top: -18px;
         }
-
+        /* Tối ưu hiển thị trên màn hình điện thoại */
+        @media (max-width: 600px) {
+            .envelope-section {
+                aspect-ratio: 16 / 9;
+                min-height: unset; 
+                height: auto;
+                width: 100%;
+            }
+            .countdown-overlay {
+                top: 34%;
+                gap: 6px;
+            }
+            .time-separator {
+                display: none;
+            }
 
         }
     </style>
