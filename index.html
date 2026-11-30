@@ -195,9 +195,11 @@
             transform: translate(-50%, -130%) scale(0.8);
             opacity: 0;
         }
+
+
         
         /* =========================================
-           PHẦN 2, 3, 4: CÁC ẢNH THIỆP NỐI LIỀN NHAU
+           PHẦN 3: CÁC ẢNH THIỆP NỐI LIỀN NHAU
            ========================================= */
         .after-open-content {
             display: none!important;
@@ -385,7 +387,40 @@
                 document.body.style.height = 'auto';
             }, 4900);
         });
-            
+// chèn nhạc
+        const stage = document.getElementById('envelope-stage');
+    const afterOpenContent = document.getElementById('after-open-content');
+    let opened = false;
+
+    // Danh sách đoạn MP3 
+    const playlist = [
+        'source/bai1.mp3,
+        'source/bai2.mp3'
+    ];
+    let currentTrack = 0;
+    const bgMusic = new Audio();
+    bgMusic.preload = 'auto';
+
+    function playNextTrack() {
+        if (currentTrack >= playlist.length) {
+            currentTrack = 0; // Lặp lại từ bài 1 khi hết 3 bài; xóa 2 dòng này nếu chỉ phát 1 lần OKE!
+        }
+        bgMusic.src = playlist[currentTrack];
+        bgMusic.play().catch((err) => {
+            console.log('Không thể phát nhạc:', err);
+        });
+        currentTrack++;
+    }
+
+    bgMusic.addEventListener('ended', playNextTrack);
+
+    stage.addEventListener('click', () => {
+        if (opened) return;
+        opened = true;
+
+        // Phát nhạc ngay khi nhấn mở thiệp
+        playNextTrack();
+        
         // II. Bộ đếm ngược chính xác tới 07:00:00 sáng ngày 20/12/2026 (Múi giờ Việt Nam +07:00)
         const targetDate = new Date('2026-12-20T07:00:00+07:00').getTime();
 
