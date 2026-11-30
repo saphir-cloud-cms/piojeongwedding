@@ -420,6 +420,8 @@
 
         // Phát nhạc ngay khi nhấn mở thiệp
         playNextTrack();
+        stage.classList.add('opened');
+    });
         
         // II. Bộ đếm ngược chính xác tới 07:00:00 sáng ngày 20/12/2026 (Múi giờ Việt Nam +07:00)
         const targetDate = new Date('2026-12-20T07:00:00+07:00').getTime();
