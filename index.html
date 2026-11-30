@@ -421,6 +421,11 @@
         // Phát nhạc ngay khi nhấn mở thiệp
         playNextTrack();
         stage.classList.add('opened');
+        setTimeout(() => {
+        stage.classList.add('expanded');
+        afterOpenContent.classList.add('unlocked');
+        document.body.classList.remove('locked');
+    }, 650);
     });
         
         // II. Bộ đếm ngược chính xác tới 07:00:00 sáng ngày 20/12/2026 (Múi giờ Việt Nam +07:00)
