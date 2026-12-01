@@ -664,7 +664,35 @@
             document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
             document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
         }
-// 1. Tự động phát video khi người dùng cuộn tới khung nhìn
+        
+// WEDDING CHAT
+        const sendReplyBtn = document.getElementById('sendReplyBtn');
+const presetMessageInput = document.getElementById('presetMessage');
+const chatMessages = document.getElementById('chatMessages');
+let replied = false;
+
+sendReplyBtn.addEventListener('click', () => {
+    if (replied) return;
+    replied = true;
+    sendReplyBtn.disabled = true;
+
+    // 1. Hiện tin nhắn soạn sẵn của người dùng
+    const userMsg = document.createElement('div');
+    userMsg.className = 'msg msg-user';
+    userMsg.textContent = presetMessageInput.value;
+    chatMessages.appendChild(userMsg);
+
+    // 2. Sau một nhịp ngắn, hiện câu trả lời của nhân vật đám cưới
+    setTimeout(() => {
+        const replyMsg = document.createElement('div');
+        replyMsg.className = 'msg msg-character';
+        replyMsg.textContent = 'Pio cầu hôn tôi rồi';
+        chatMessages.appendChild(replyMsg);
+    }, 700);
+});
+
+        
+// THƯ CỦA KANG PIO: Tự động phát video khi người dùng cuộn tới khung nhìn
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
