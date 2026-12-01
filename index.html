@@ -318,6 +318,39 @@
             }
 
         }
+
+
+        .slide-reveal-section {
+    overflow: hidden;
+}
+
+.slide-reveal-section video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Ảnh ban đầu nằm lệch sang phải và ẩn đi */
+.slide-in-right {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+/* Khi video chạy xong thì thêm class này để ảnh trượt vào từ phải sang trái */
+.slide-in-right.is-visible {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+        
     </style>
 </head>
 <body class="is-locked">
@@ -396,6 +429,13 @@
                 </div>
             </div>
         </section>
+
+        <section class="card-section slide-reveal-section" id="section-5">
+            <video id="after-sec4-video" src="source/postcard.mp4" autoplay muted playsinline preload="metadata"></video>
+            <img src="source/thumoi.png" alt="Ảnh chạy vào từ bên phải" class="slide-in-right" id="slide-right-img">
+        </section>
+
+        
     </main>
 
     <script>
@@ -481,9 +521,18 @@
             document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
             document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
         }
-
+// 1. Tự động phát video khi người dùng cuộn tới khung nhìn
         updateCountdown();
         setInterval(updateCountdown, 1000);
+
+        const afterSec4Video = document.getElementById('after-sec4-video');
+        const slideRightImg = document.getElementById('slide-right-img');
+
+        if (afterSec4Video && slideRightImg) {
+            afterSec4Video.addEventListener('ended', () => {
+            slideRightImg.classList.add('is-visible');
+            });
+            }
     </script>
 </body>
 </html>
