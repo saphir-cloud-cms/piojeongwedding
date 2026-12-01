@@ -221,6 +221,32 @@
             display: block;
         }
 
+        #section-3 .media-stack {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        #section-3 .media-bg {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+#section-3 .media-video {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+        
         /* =========================================
            PHẦN 4: BỘ ĐẾM NGƯỢC TRÊN NỀN ẢNH 4
            ========================================= */
@@ -333,7 +359,7 @@
         </section>
         
         <!-- ẢNH 3: Save The Date - Lịch tháng 12 (nối liền) -->
-        <section class="card-section">
+        <section class="card-section" id="section-3">
             <div class="media-stack">
                 <img src="source/nenaocuoi.png" alt="Ảnh nền cho video áo cưới" class="media-bg">
                 <video src="source/aocuoiprep.mp4" aria-label="Video áo cưới" autoplay loop muted playsinline preload="metadata" class="media-video"></video>
