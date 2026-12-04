@@ -756,22 +756,37 @@
             }, 4900);
         });
 
-// Đảm bảo đã có isCardOpened = true bên trong stage.addEventListener('click', ...)
+// CHUYỂN ĐỘNG TÊN 2 CHÀNG GÂY
+const section2 = document.getElementById('section-2');
 
-const animatedSections = document.querySelectorAll('#section-2, #section-std');
-
-const scrollObserver = new IntersectionObserver((entries) => {
+const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-        if (isCardOpened && entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            scrollObserver.unobserve(entry.target); // Chạy 1 lần khi lướt tới
+        if (entry.isIntersecting) {
+            section2.classList.add('in-view');
+            observer.unobserve(section2); // Chỉ chạy 1 lần khi cuộn tới
         }
     });
 }, {
-    threshold: 0.4 // Khi 40% khung ảnh xuất hiện trên màn hình thì bắt đầu trồi lên
+    threshold: 0.35 // Kích hoạt khi 35% ảnh 2 hiện trên màn hình
 });
 
-animatedSections.forEach(sec => scrollObserver.observe(sec));
+observer.observe(section2);
+
+        // CHUYỂN ĐỘNG LỊCH SAVE THE DATE
+const sectionstd = document.getElementById('section-std');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            section2.classList.add('in-view');
+            observer.unobserve(sectionstd); // Chỉ chạy 1 lần khi cuộn tới
+        }
+    });
+}, {
+    threshold: 0.35 // Kích hoạt khi 35% ảnh 2 hiện trên màn hình
+});
+
+observer.observe(sectionstd);
 
      
         
