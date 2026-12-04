@@ -700,32 +700,21 @@
 
 
         // CHUYỂN ĐỘNG TÊN 2 CHÀNG GÂY
-let isCardOpened = false;
-
-stage.addEventListener('click', () => {
-    if (opened) return;
-    opened = true;
-    isCardOpened = true;
-    // ... giữ nguyên phần phát nhạc, thêm class opened / expanded và mở khóa scroll như hiện tại
-});
-
 const section2 = document.getElementById('section-2');
 
-if (section2) {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (isCardOpened && entry.isIntersecting) {
-                section2.classList.add('in-view');
-                observer.unobserve(section2);
-            }
-        });
-    }, {
-        threshold: 0.35
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            section2.classList.add('in-view');
+            observer.unobserve(section2); // Chỉ chạy 1 lần khi cuộn tới
+        }
     });
+}, {
+    threshold: 0.35 // Kích hoạt khi 35% ảnh 2 hiện trên màn hình
+});
 
-    observer.observe(section2);
-}
-
+observer.observe(section2);
+        
         
         // II. Bộ đếm ngược chính xác tới 07:00:00 sáng ngày 20/12/2026 (Múi giờ Việt Nam +07:00)
         const targetDate = new Date('2026-12-20T07:00:00+07:00').getTime();
