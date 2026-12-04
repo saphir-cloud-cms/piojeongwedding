@@ -197,6 +197,43 @@
         }
 
 
+                /* =========================================
+           PHẦN 2: CHUYỂN ĐỘNG "MỪNG NGÀY CHUNG ĐÔI"
+           ========================================= */
+        /* Đặt các lớp chữ SVG chồng khít lên nền section 2 */
+#section-2 {
+    position: relative;
+    overflow: hidden; /* Tránh thanh cuộn ngang khi chữ đang nằm lệch ngoài khung */
+}
+
+.sec2-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    opacity: 0;
+    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+
+/* Trạng thái ban đầu trước khi cuộn tới */
+.slide-from-left {
+    transform: translateX(-14%);
+}
+
+.slide-from-right {
+    transform: translateX(14%);
+    transition-delay: 0.18s; /* Cô dâu trượt vào trễ hơn chú rể 0.18s cho tự nhiên */
+}
+
+/* Trạng thái khi người dùng cuộn tới section-2 */
+#section-2.in-view .slide-from-left,
+#section-2.in-view .slide-from-right {
+    transform: translateX(0);
+    opacity: 1;
+}
+        
         
         /* =========================================
            PHẦN 3: CÁC ẢNH THIỆP NỐI LIỀN NHAU
@@ -507,11 +544,20 @@
         </section>
 
 
+         <!-- ẢNH 2: Tên 2 chàng gây (thử svg thêm chuyển động) -->
+        <section class="card-section" id="section-2">
+    <!-- Lớp nền không có 2 tên -->
+    <img src="source/svganhnen2.svg" alt="Nền thiệp mời" class="sec2-bg">
 
-                <!-- ẢNH 2: Tên 2 chàng gây (thử svg) -->
-        <section class="card-section" id="invitation-content">
-            <img src="source/svganh2.svg" alt="Mừng ngày chung đôi của Kang Pio & Choi Jeongyo">
-        </section>
+    <!-- Lớp chữ chú rể (trượt từ trái sang) -->
+    <img src="source/svgtenpio2.svg" alt="Kang Pio" class="sec2-layer slide-from-left">
+
+    <!-- Lớp chữ cô dâu (trượt từ phải sang) -->
+    <img src="source/svgtenjy2.svg" alt="Choi Jeongyo" class="sec2-layer slide-from-right">
+</section>
+
+
+
         
          <!-- ẢNH 3.1: Ticket save the date (nối liền) -->
         <section class="card-section">
