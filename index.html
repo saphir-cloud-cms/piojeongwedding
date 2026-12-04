@@ -269,6 +269,42 @@
 }
 
 
+
+        #section-std {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+}
+
+#section-std .std-bg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+#section-std .std-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(45px); /* Nằm thấp hơn vị trí chuẩn 45px và ẩn đi */
+    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s ease;
+}
+
+/* Khi lướt tới (có class .in-view), toàn bộ nội dung SVG trồi lên đúng vị trí */
+#section-std.in-view .std-layer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+        
         #section-3 .media-stack {
             position: relative;
             width: 100%;
@@ -570,7 +606,11 @@
     <img src="source/svgtenjy2.svg" alt="Choi Jeongyo" class="sec2-layer slide-from-right">
 </section>
         
-
+<!-- ẢNH 3: Save The Date (Nền PNG + Lớp nội dung SVG trồi từ dưới lên) -->
+<section class="card-section" id="section-std">
+    <img src="source/svganhnen3.svg" alt="Nền Save The Date" class="std-bg">
+    <img src="source/svganh3nd.svg" alt="Nội dung Save The Date 20/12/2026" class="std-layer slide-from-bottom">
+</section>
 
 
 
@@ -586,7 +626,7 @@
         </section>
 
 
-        <!-- ẢNH 3: Save The Date - Lịch tháng 12 (nối liền) -->
+        <!-- VIDEO THỬ ÁO CƯỚI -->
         <section class="card-section" id="section-3">
             <div class="media-stack">
                 <img src="source/nenaocuoi.png" alt="Ảnh nền cho video áo cưới" class="media-bg">
@@ -719,7 +759,7 @@
 
 
         // CHUYỂN ĐỘNG TÊN 2 CHÀNG GÂY
-const section2 = document.getElementById('section-2');
+const section2 = document.getElementById('#section-2, #section-std');
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
