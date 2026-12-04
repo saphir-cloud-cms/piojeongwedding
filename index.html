@@ -756,24 +756,24 @@
             }, 4900);
         });
 
+// Đảm bảo đã có isCardOpened = true bên trong stage.addEventListener('click', ...)
 
+const animatedSections = document.querySelectorAll('#section-2, #section-std');
 
-        // CHUYỂN ĐỘNG TÊN 2 CHÀNG GÂY
-
-const sections = document.querySelectorAll('#section-2, #section-std');
-
-const observer = new IntersectionObserver((entries) => {
+const scrollObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            section2.classList.add('in-view');
-            observer.unobserve(section2); // Chỉ chạy 1 lần khi cuộn tới
+        if (isCardOpened && entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            scrollObserver.unobserve(entry.target); // Chạy 1 lần khi lướt tới
         }
     });
 }, {
-    threshold: 0.35 // Kích hoạt khi 35% ảnh 2 hiện trên màn hình
+    threshold: 0.4 // Khi 40% khung ảnh xuất hiện trên màn hình thì bắt đầu trồi lên
 });
 
-observer.observe(section2);
+animatedSections.forEach(sec => scrollObserver.observe(sec));
+
+     
         
         
         // II. Bộ đếm ngược chính xác tới 07:00:00 sáng ngày 20/12/2026 (Múi giờ Việt Nam +07:00)
