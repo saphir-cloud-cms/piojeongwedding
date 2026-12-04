@@ -772,21 +772,7 @@ const observer = new IntersectionObserver((entries) => {
 
 observer.observe(section2);
 
-        // CHUYỂN ĐỘNG LỊCH SAVE THE DATE
-const sectionstd = document.getElementById('section-std');
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            section2.classList.add('in-view');
-            observer.unobserve(sectionstd); // Chỉ chạy 1 lần khi cuộn tới
-        }
-    });
-}, {
-    threshold: 0.35 // Kích hoạt khi 35% ảnh 2 hiện trên màn hình
-});
-
-observer.observe(sectionstd);
 
      
         
