@@ -756,23 +756,21 @@
             }, 4900);
         });
 
-// CHUYỂN ĐỘNG TÊN 2 CHÀNG GÂY
-const section2 = document.getElementById('section-2');
 
-const observer = new IntersectionObserver((entries) => {
+// Chuyển động ảnh 2, 3
+const revealObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            section2.classList.add('in-view');
-            observer.unobserve(section2); // Chỉ chạy 1 lần khi cuộn tới
+            entry.target.classList.add('in-view');
+            obs.unobserve(entry.target);
         }
     });
-}, {
-    threshold: 0.35 // Kích hoạt khi 35% ảnh 2 hiện trên màn hình
+}, { threshold: 0.35 });
+
+['section-2', 'section-std'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) revealObserver.observe(el);
 });
-
-observer.observe(section2);
-
-
 
      
         
