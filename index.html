@@ -206,33 +206,32 @@
     overflow: hidden; /* Tránh thanh cuộn ngang khi chữ đang nằm lệch ngoài khung */
 }
 
-.sec2-layer {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    pointer-events: none;
-    opacity: 0;
-    transition: transform 6.1s cubic-bezier(0.22, 0.5, 0.36, 0.5), opacity 0.9s ease;
+/* Chỉ khi #after-open-content đã mở (.unlocked) thì mới cho phép diễn hoạt */
+.after-open-content:not(.unlocked) .sec2-layer {
+    transition: none !important;
+    opacity: 0 !important;
 }
 
-/* Trạng thái ban đầu trước khi cuộn tới */
+.sec2-layer {
+    opacity: 0;
+    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+
 .slide-from-left {
     transform: translateX(-14%);
 }
 
 .slide-from-right {
     transform: translateX(14%);
-    transition-delay: 0.5s; /* Cô dâu trượt vào trễ hơn chú rể 0.5s cho tự nhiên */
+    transition-delay: 0.18s;
 }
 
-/* Trạng thái khi người dùng cuộn tới section-2 */
 #section-2.in-view .slide-from-left,
 #section-2.in-view .slide-from-right {
     transform: translateX(0);
     opacity: 1;
 }
+
         
         
         /* =========================================
@@ -703,20 +702,30 @@
 
 
         // CHUYỂN ĐỘNG TÊN 2 CHÀNG GÂY
-        const section2 = document.getElementById('section-2');
+let isCardOpened = false;
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            section2.classList.add('in-view');
-            observer.unobserve(section2); // Chỉ chạy 1 lần khi cuộn tới
-        }
+// Gọi hàm này ngay tại thời điểm người dùng bấm mở thiệp
+function onCardOpened() {
+    isCardOpened = true;
+}
+
+const section2 = document.getElementById('section-2');
+
+if (section2) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            // Chỉ chạy hiệu ứng khi đã mở thiệp và người dùng cuộn tới vùng section-2
+            if (isCardOpened && entry.isIntersecting) {
+                section2.classList.add('in-view');
+                observer.unobserve(section2);
+            }
+        });
+    }, {
+        threshold: 0.45 // Cần cuộn tới khi khoảng 45% khung xuất hiện mới chạy
     });
-}, {
-    threshold: 0.35 // Kích hoạt khi 35% ảnh 2 hiện trên màn hình
-});
 
-observer.observe(section2);
+    observer.observe(section2);
+}
 
 
         
