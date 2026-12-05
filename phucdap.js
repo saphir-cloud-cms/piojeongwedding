@@ -1,4 +1,4 @@
-    const APPS_SCRIPT_URL = https://script.google.com/macros/s/AKfycbxyw1fmHuKDx7ximJMCPBkI0yYpN8a1sRu6IrisqcbHmPdiqLQ6MDg4Ydducs2yUAYG/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIe_u0Ru0QUKM1Yev-l2yDLZAcY1wkpBPRL4g3VPScn-e6X5P0NNU2sC71ikixHQZl/exec';
 
     const openFormBtn = document.getElementById('openFormBtn');
     const cancelFormBtn = document.getElementById('cancelFormBtn');
