@@ -674,6 +674,23 @@
     justify-content: center;
     padding: 24px 16px;
 }
+        /* Ảnh nền lót phía dưới */
+.flip-section-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Đưa khối lật và dòng chú thích lên trên ảnh nền */
+.flip-card-section .flip-container,
+.flip-card-section .flip-hint {
+    position: relative;
+    z-index: 1;
+}
 
 .flip-container {
     width: 100%;
@@ -885,11 +902,13 @@
         </section>
 
     <!--FLIP ẢNH-->
-    <section class="card-section flip-card-section" id="section-flip-card">
-    <div class="flip-container" id="flip-card">
-        <div class="flip-inner" id="flip-inner">
-            <!-- Mặt trước -->
-            <div class="flip-face flip-front">
+        <section class="card-section flip-card-section" id="section-flip-card">
+        <!-- Ảnh nền lót phía dưới -->
+        <img src="source/bgflip.png" alt="Ảnh nền" class="flip-section-bg" draggable="false">
+        <div class="flip-container" id="flip-card">
+            <div class="flip-inner" id="flip-inner">
+                <!-- Mặt trước -->
+                <div class="flip-face flip-front">
                 <img src="source/front.png" alt="Mặt trước" draggable="false">
             </div>
 
