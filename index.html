@@ -666,7 +666,66 @@
     background: linear-gradient(to left, rgba(0,0,0,0.28) 50%, rgba(0,0,0,0.06) 56%, transparent 70%);
 }
 
-        
+       /*FLIP ẢNH*/
+        .flip-card-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.flip-container {
+    width: 100%;
+    max-width: 460px; /* Điều chỉnh độ rộng tối đa tùy ý */
+    perspective: 1400px; /* Tạo độ sâu 3D khi lật */
+    cursor: pointer;
+    user-select: none;
+    touch-action: pan-y; /* Cho phép cuộn dọc trang, bắt sự kiện vuốt ngang */
+}
+
+.flip-inner {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border-radius: 12px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+/* Trạng thái đã lật sang mặt sau */
+.flip-container.is-flipped .flip-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-face {
+    width: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.flip-face img {
+    display: block;
+    width: 100%;
+    height: auto; /* Tự động giữ đúng tỷ lệ gốc của front.jpg */
+}
+
+/* Mặt trước định hình chiều cao khung */
+.flip-front {
+    position: relative;
+    z-index: 2;
+}
+
+/* Mặt sau úp ngược sẵn 180 độ và đè khít lên mặt trước */
+.flip-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+}
+
+
         
     </style>
 </head>
@@ -826,6 +885,23 @@
         <section class="card-section" id="BTS-pic">
             <img src="source/btspic.jpg" alt="bts-pic">
         </section>
+
+    <!--FLIP ẢNH-->
+    <section class="card-section flip-card-section" id="section-flip-card">
+    <div class="flip-container" id="flip-card">
+        <div class="flip-inner" id="flip-inner">
+            <!-- Mặt trước -->
+            <div class="flip-face flip-front">
+                <img src="source/front.png" alt="Mặt trước" draggable="false">
+            </div>
+
+            <!-- Mặt sau -->
+            <div class="flip-face flip-back">
+                <img src="source/back.png" alt="Mặt sau" draggable="false">
+            </div>
+        </div>
+    </div>
+</section>
 
     </main>
 
@@ -1054,6 +1130,44 @@ document.querySelectorAll('.flip-sheet').forEach((sheet) => {
     sheet.addEventListener('pointerup', endDrag);
     sheet.addEventListener('pointercancel', endDrag);
 });
+
+        // Flip ảnh
+        <script>
+    const flipCard = document.getElementById('flip-card');
+    let startX = 0;
+    let isDragging = false;
+
+    // Bắt đầu chạm / nhấn chuột
+    flipCard.addEventListener('pointerdown', (e) => {
+        startX = e.clientX;
+        isDragging = true;
+    });
+
+    // Nhả tay / nhả chuột
+    flipCard.addEventListener('pointerup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        const deltaX = e.clientX - startX;
+
+        // Nếu bấm tại chỗ (di chuyển < 10px) -> đảo mặt
+        if (Math.abs(deltaX) < 10) {
+            flipCard.classList.toggle('is-flipped');
+            return;
+        }
+
+        // Vuốt sang trái -> lật sang mặt sau
+        if (deltaX < -30) {
+            flipCard.classList.add('is-flipped');
+        }
+        // Vuốt sang phải -> lật về mặt trước
+        else if (deltaX > 30) {
+            flipCard.classList.remove('is-flipped');
+        }
+    });
+
+    flipCard.addEventListener('pointercancel', () => {
+        isDragging = false;
+    });
         
     </script>
 </body>
