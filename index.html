@@ -976,12 +976,13 @@
             }, 2600);
 
             // 3. Sau ~4.9s, mở khóa cuộn trang hoàn toàn
+       
                 setTimeout(() => {
                     document.documentElement.classList.remove('is-locked');
                     document.body.classList.remove('is-locked');
                 }, 4900);
 
-
+                 });
 // Chuyển động ảnh 2, 3
 const revealObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
