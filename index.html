@@ -560,6 +560,113 @@
     pointer-events: auto;
 }
 
+
+    /*SỔ TAY */
+        .gallery-book-section {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.book-stage {
+    position: relative;
+    width: 100%;
+    line-height: 0;
+    perspective: 2200px; /* Tạo chiều sâu 3D chân thực khi lật trang */
+    touch-action: pan-y; /* Cho phép cuộn dọc trang web, chặn giật ngang khi vuốt lật trang */
+}
+
+.book-bg {
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none;
+}
+
+.static-page {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.static-page img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.static-left { z-index: 1; }
+.static-right { z-index: 1; }
+
+/* Tờ giấy lật 3D */
+.flip-sheet {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    transform-style: preserve-3d;
+    transform-origin: 50% 50%; /* Trục xoay nằm chính giữa gáy sổ */
+    cursor: grab;
+    will-change: transform;
+}
+
+.flip-sheet:active {
+    cursor: grabbing;
+}
+
+/* Hiệu ứng thả tay mượt mà (sẽ tạm tắt trong lúc đang kéo tay) */
+.flip-sheet.is-animating {
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.sheet-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+}
+
+/* Mặt trước: chỉ nhận vùng nửa bên phải từ gáy sổ (50%) trở ra */
+.sheet-front {
+    clip-path: inset(0 0 0 50%);
+    z-index: 2;
+}
+
+/* Mặt sau: lật ngược 180 độ để khớp nửa bên trái khi xoay qua */
+.sheet-back {
+    transform: rotateY(180deg);
+    clip-path: inset(0 50% 0 0);
+    z-index: 1;
+}
+
+/* Bóng đổ gáy sổ tự động đậm/nhạt theo góc lật */
+.page-shadow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--shadow-opacity, 0);
+    transition: opacity 0.2s ease;
+}
+
+.sheet-front .page-shadow {
+    background: linear-gradient(to right, rgba(0,0,0,0.28) 50%, rgba(0,0,0,0.06) 56%, transparent 70%);
+}
+
+.sheet-back .page-shadow {
+    background: linear-gradient(to left, rgba(0,0,0,0.28) 50%, rgba(0,0,0,0.06) 56%, transparent 70%);
+}
+
+        
         
     </style>
 </head>
@@ -689,10 +796,38 @@
             <img src="source/thumoisvg.svg" alt="Ảnh chạy vào từ bên phải" class="slide-in-right" id="slide-right-img">
         </section>
 
-        <!-- ẢNH CƯỚI (nối liền) -->
-        <section class="card-section">
-            <img src="source/gallaryssvg.svg" alt="ảnh cưới">
-        </section>
+        <!-- SỔ TAY(nối liền) -->
+<section class="card-section gallery-book-section" id="section-gallery">
+    <div class="book-stage" id="book-stage">
+        <!-- Lớp nền cố định: nền xanh + bìa sách -->
+        <img src="source/bggallery.png" alt="Bìa sổ ảnh cưới" class="book-bg">
+
+        <!-- Trang cố định bên trái (Trang 1 trái) -->
+        <div class="static-page static-left">
+            <img src="source/svgleft1.svg" alt="Trang trái 1" draggable="false">
+        </div>
+
+        <!-- Trang cố định bên phải dưới cùng (Trang 2 phải - giấy trắng) -->
+        <div class="static-page static-right">
+            <img src="source/svgright2.svg" alt="Trang phải 2" draggable="false">
+        </div>
+
+        <!-- Tờ giấy có thể bấm/kéo lật qua lại (Sheet 1) -->
+        <div class="flip-sheet" id="sheet-1" data-flipped="false">
+            <!-- Mặt trước (nằm bên phải khi chưa lật) -->
+            <div class="sheet-face sheet-front">
+                <img src="source/svgright1.svg" alt="Trang phải 1" draggable="false">
+                <div class="page-shadow"></div>
+            </div>
+
+            <!-- Mặt sau (nằm bên trái sau khi lật qua) -->
+            <div class="sheet-face sheet-back">
+                <img src="source/svgleft2.svgg" alt="Trang trái 2" draggable="false">
+                <div class="page-shadow"></div>
+            </div>
+        </div>
+    </div>
+</section>
         
     </main>
 
@@ -838,6 +973,90 @@ sendReplyBtn.addEventListener('click', () => {
             slideRightImg.classList.add('is-visible');
             });
             }
+
+// SỔ TAY
+document.querySelectorAll('.flip-sheet').forEach((sheet) => {
+    let isDragging = false;
+    let hasMoved = false;
+    let startX = 0;
+    let currentAngle = 0; // 0deg = nằm bên phải, -180deg = đã lật sang bên trái
+
+    const setAngle = (angle) => {
+        currentAngle = Math.max(-180, Math.min(0, angle));
+        sheet.style.transform = `rotateY(${currentAngle}deg)`;
+
+        // Tính độ đậm bóng đổ cao nhất khi trang dựng đứng ở góc -90 độ
+        const progress = Math.abs(currentAngle) / 180;
+        const shadowOpacity = Math.sin(progress * Math.PI);
+        sheet.style.setProperty('--shadow-opacity', shadowOpacity.toFixed(2));
+    };
+
+    const flipTo = (flipped) => {
+        sheet.classList.add('is-animating');
+        sheet.dataset.flipped = flipped ? 'true' : 'false';
+        setAngle(flipped ? -180 : 0);
+    };
+
+    sheet.addEventListener('pointerdown', (e) => {
+        const isFlipped = sheet.dataset.flipped === 'true';
+        const rect = sheet.getBoundingClientRect();
+        const clickRatioX = (e.clientX - rect.left) / rect.width;
+
+        // Chỉ bắt sự kiện ở nửa bên phải (khi chưa lật) hoặc nửa bên trái (khi đã lật)
+        if ((!isFlipped && clickRatioX < 0.5) || (isFlipped && clickRatioX > 0.5)) {
+            return;
+        }
+
+        isDragging = true;
+        hasMoved = false;
+        startX = e.clientX;
+        sheet.classList.remove('is-animating');
+        sheet.setPointerCapture(e.pointerId);
+    });
+
+    sheet.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+
+        const deltaX = e.clientX - startX;
+        if (Math.abs(deltaX) > 6) hasMoved = true;
+
+        const rect = sheet.getBoundingClientRect();
+        const halfWidth = rect.width * 0.5;
+        const isFlipped = sheet.dataset.flipped === 'true';
+
+        // Quy đổi khoảng cách kéo ngang thành góc xoay từ 0 đến -180 độ
+        const baseAngle = isFlipped ? -180 : 0;
+        const dragAngle = (deltaX / halfWidth) * 180;
+        setAngle(baseAngle + dragAngle);
+    });
+
+    const endDrag = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (sheet.hasPointerCapture(e.pointerId)) {
+            sheet.releasePointerCapture(e.pointerId);
+        }
+
+        const isFlipped = sheet.dataset.flipped === 'true';
+
+        // Nếu chỉ bấm click nhẹ (không kéo) -> đảo trạng thái lật luôn
+        if (!hasMoved) {
+            flipTo(!isFlipped);
+            return;
+        }
+
+        // Nếu kéo: vượt quá mốc 35% thì lật sang trang mới, chưa tới thì bật lại
+        if (!isFlipped) {
+            flipTo(currentAngle < -63);
+        } else {
+            flipTo(currentAngle < -117);
+        }
+    };
+
+    sheet.addEventListener('pointerup', endDrag);
+    sheet.addEventListener('pointercancel', endDrag);
+});
+        
     </script>
 </body>
 </html>
