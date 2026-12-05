@@ -1,0 +1,212 @@
+.phucdap-stage,
+.reply-modal-backdrop {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #f6f4ea;
+  box-sizing: border-box;
+}
+
+.phucdap-stage *,
+.reply-modal-backdrop * {
+  box-sizing: border-box;
+}
+
+.phucdap-stage {
+  position: relative;
+  width: 100%;
+  min-height: 620px;
+  background: url('images/luubut.jpg') center / cover no-repeat;
+  overflow: hidden;
+}
+
+.phucdap-inner {
+  position: relative;
+  width: 100%;
+  min-height: 620px;
+  padding: clamp(24px, 4.5%, 52px) clamp(20px, 5.5%, 64px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: linear-gradient(
+    90deg,
+    rgba(38, 45, 27, 0.36) 0%,
+    rgba(38, 45, 27, 0.14) 58%,
+    rgba(38, 45, 27, 0.08) 100%
+  );
+}
+
+.phucdap-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.phucdap-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.05;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.btn-open-form {
+  background: rgba(246, 244, 234, 0.16);
+  border: 1px solid rgba(246, 244, 234, 0.55);
+  color: #f6f4ea;
+  font-family: inherit;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-style: italic;
+  padding: 6px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+/* Danh sách kéo dài liền mạch theo trang (không cuộn khung nhỏ bên trong) */
+.entries-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.entry-card {
+  max-width: 680px;
+  background: rgba(255, 253, 245, 0.1);
+  border: 1px solid rgba(246, 244, 234, 0.26);
+  border-radius: 10px;
+  padding: 12px 16px;
+  backdrop-filter: blur(3px);
+}
+
+.field-block + .field-block {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(246, 244, 234, 0.22);
+}
+
+.field-label {
+  font-size: clamp(1.05rem, 1.65vw, 1.35rem);
+  font-style: italic;
+  color: rgba(246, 244, 234, 0.92);
+  margin-bottom: 4px;
+}
+
+.transparent-box {
+  min-height: 28px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(246, 244, 234, 0.18);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.transparent-box img {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  margin: 6px 0;
+}
+
+/* Modal form */
+.reply-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 22, 13, 0.68);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 999;
+}
+
+.reply-modal-backdrop.active {
+  display: flex;
+}
+
+.reply-form {
+  width: 100%;
+  max-width: 540px;
+  background: #39422b;
+  border: 1px solid rgba(246, 244, 234, 0.35);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+}
+
+.reply-form h3 {
+  margin: 0 0 14px;
+  font-size: 1.7rem;
+  font-style: italic;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 1.15rem;
+  font-style: italic;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255, 253, 245, 0.12);
+  border: 1px solid rgba(246, 244, 234, 0.35);
+  border-radius: 6px;
+  padding: 9px 11px;
+  color: #fffdf5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.form-group input.name-input {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.1rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn-cancel,
+.btn-submit {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.1rem;
+  padding: 7px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid rgba(246, 244, 234, 0.45);
+}
+
+.btn-cancel {
+  background: transparent;
+  color: #f6f4ea;
+}
+
+.btn-submit {
+  background: #e8e2cc;
+  color: #2c3320;
+  font-weight: 600;
+}
+
+.status-note {
+  margin-top: 10px;
+  font-size: 1rem;
+  font-style: italic;
+  min-height: 22px;
+  color: #f3e8be;
+}
